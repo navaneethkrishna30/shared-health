@@ -1,7 +1,7 @@
-package dev.healthtrouble.mixin;
+package dev.sharedhealth.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
-import dev.healthtrouble.HealthTrouble;
+import dev.sharedhealth.SharedHealthMod;
 import net.minecraft.server.level.ServerPlayer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.At;
 abstract class ServerPlayerMixin {
     @ModifyExpressionValue(method = "tickRegeneration", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/world/level/gamerules/GameRules;get(Lnet/minecraft/world/level/gamerules/GameRule;)Ljava/lang/Object;"))
-    private Object healthTrouble$noRegen(Object allowed) {
-        return HealthTrouble.blocksRegen((ServerPlayer) (Object) this) ? Boolean.FALSE : allowed;
+    private Object sharedHealth$noRegen(Object allowed) {
+        return SharedHealthMod.blocksRegen((ServerPlayer) (Object) this) ? Boolean.FALSE : allowed;
     }
 }

@@ -4,4 +4,4 @@ pluginManagement {
         gradlePluginPortal()
     }
 }
-rootProject.name = 'health-trouble'
+rootProject.name = 'shared-health'

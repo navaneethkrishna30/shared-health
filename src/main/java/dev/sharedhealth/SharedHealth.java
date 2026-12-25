@@ -1,4 +1,4 @@
-package dev.healthtrouble;
+package dev.sharedhealth;
 
 import dev.challengecore.Challenge;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
@@ -26,7 +26,7 @@ final class SharedHealth {
     void register() {
         ServerTickEvents.END_SERVER_TICK.register(this::tick);
         ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
-            if (entity instanceof ServerPlayer player && !wiping && challenge.affects(player) && HealthTrouble.counts(player)) {
+            if (entity instanceof ServerPlayer player && !wiping && challenge.affects(player) && SharedHealthMod.counts(player)) {
                 wipe(player.level().getServer(), player);
             }
         });
@@ -40,7 +40,7 @@ final class SharedHealth {
 
     private List<ServerPlayer> alive(MinecraftServer server) {
         return server.getPlayerList().getPlayers().stream()
-                .filter(p -> p.isAlive() && HealthTrouble.counts(p) && challenge.affects(p)).toList();
+                .filter(p -> p.isAlive() && SharedHealthMod.counts(p) && challenge.affects(p)).toList();
     }
 
     private void tick(MinecraftServer server) {

@@ -1,4 +1,4 @@
-package dev.healthtrouble;
+package dev.sharedhealth;
 
 import dev.challengecore.Challenge;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
@@ -32,7 +32,7 @@ final class HealthSwap {
 
     private void swap(MinecraftServer server) {
         List<ServerPlayer> players = new ArrayList<>(server.getPlayerList().getPlayers().stream()
-                .filter(p -> p.isAlive() && HealthTrouble.counts(p) && challenge.affects(p)).toList());
+                .filter(p -> p.isAlive() && SharedHealthMod.counts(p) && challenge.affects(p)).toList());
         if (players.size() < 2) return;
         Collections.shuffle(players, ThreadLocalRandom.current());
         List<Float> health = players.stream().map(ServerPlayer::getHealth).toList();

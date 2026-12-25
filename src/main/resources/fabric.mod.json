@@ -1,26 +1,31 @@
 {
   "schemaVersion": 1,
-  "id": "health-trouble",
+  "id": "shared-health",
   "version": "${version}",
-  "name": "Health Trouble",
+  "name": "Shared Health",
   "description": "Shared health, health that changes owners, and no natural regeneration. Challenges for playing with friends.",
   "authors": [
     "Nav"
   ],
+  "contact": {
+    "homepage": "https://github.com/navaneethkrishna30/shared-health",
+    "sources": "https://github.com/navaneethkrishna30/shared-health",
+    "issues": "https://github.com/navaneethkrishna30/shared-health/issues"
+  },
   "license": "MIT",
   "environment": "*",
   "entrypoints": {
     "main": [
-      "dev.healthtrouble.HealthTrouble"
+      "dev.sharedhealth.SharedHealthMod"
     ]
   },
   "mixins": [
-    "health-trouble.mixins.json"
+    "shared-health.mixins.json"
   ],
   "depends": {
     "fabricloader": ">=0.18.0",
     "fabric-api": "*",
     "minecraft": ">=26.3"
   },
-  "icon": "assets/health-trouble/icon.png"
+  "icon": "assets/shared-health/icon.png"
 }
