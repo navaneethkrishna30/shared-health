@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "package": "dev.healthtrouble.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "FoodDataMixin",
+    "ServerPlayerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
